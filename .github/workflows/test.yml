@@ -18,6 +18,12 @@ jobs:
           python3 build.py --format deb
           sudo apt-get install -y ./dist/*.deb
           bluetooth-bridge --version
+          sudo apt-get remove -y bluetooth-bridge
+          sh install.sh
+          /usr/local/bin/bluetooth-bridge --version
+          sh bluetooth-sync.sh --help
+          test -f /usr/local/share/applications/io.local.BluetoothBridge.desktop
+          sh install.sh --uninstall
       - uses: actions/upload-artifact@v4
         with:
           name: debian-package
