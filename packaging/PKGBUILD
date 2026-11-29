@@ -1,0 +1,17 @@
+# Build locally with makepkg -si. Not published to the AUR.
+pkgname=bluetooth-bridge
+pkgver=1.1.0
+pkgrel=1
+pkgdesc='Import Windows Bluetooth pairings into Linux (GTK4 GUI and CLI)'
+arch=('any')
+url='https://github.com/yhao1029/bluetooth-win-linux-sync'
+license=('MIT' 'Apache-2.0' 'BSD-2-Clause')
+depends=('python' 'python-gobject' 'gtk4' 'libadwaita' 'bluez' 'bluez-utils' 'udisks2' 'util-linux' 'gnome-terminal' 'sudo')
+source=("https://github.com/yhao1029/bluetooth-win-linux-sync/releases/download/v${pkgver}/bluetooth-bridge-${pkgver}-portable.tar.gz")
+# Replace SKIP with SHA256SUMS from the release if pinning a build.
+sha256sums=('SKIP')
+package() {
+  cd "$srcdir/bluetooth-bridge-$pkgver"
+  python build.py --format stage
+  cp -a build/package/usr "$pkgdir/"
+}

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Bluetooth Pairing Bridge
+Name[zh_CN]=蓝牙配对桥
+Comment=Import Windows Bluetooth pairings into Linux
+Comment[zh_CN]=将 Windows 蓝牙配对导入 Linux
+Exec=bluetooth-bridge gui
+Icon=bluetooth-bridge
+Terminal=false
+Categories=Settings;HardwareSettings;Utility;
+StartupNotify=true

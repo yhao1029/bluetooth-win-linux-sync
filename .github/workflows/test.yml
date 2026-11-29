@@ -1,0 +1,54 @@
+name: Tests and packages
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  debian:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-gi gir1.2-gtk-4.0 gir1.2-adw-1 xvfb dbus-x11
+          python3 -m unittest discover -s tests -v
+          dbus-run-session -- xvfb-run -a python3 tests/gui_smoke.py
+          python3 build.py --format deb
+          sudo apt-get install -y ./dist/*.deb
+          bluetooth-bridge --version
+      - uses: actions/upload-artifact@v4
+        with:
+          name: debian-package
+          path: dist/*.deb
+  fedora:
+    runs-on: ubuntu-24.04
+    container: fedora:latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          dnf install -y python3 rpm-build
+          python3 -m unittest discover -s tests -v
+          python3 build.py --format rpm
+          dnf install -y dist/*.rpm
+          bluetooth-bridge --version
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rpm-package
+          path: dist/*.rpm
+  arch:
+    runs-on: ubuntu-24.04
+    container: archlinux:base
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pacman -Syu --noconfirm python zstd
+          python3 -m unittest discover -s tests -v
+          python3 build.py --format arch
+          pacman -U --noconfirm dist/*.pkg.tar.zst
+          bluetooth-bridge --version
+      - uses: actions/upload-artifact@v4
+        with:
+          name: arch-package
+          path: dist/*.pkg.tar.zst
