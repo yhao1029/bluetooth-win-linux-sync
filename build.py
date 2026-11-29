@@ -1,7 +1,7 @@
 #!/usr/bin/python3
 """Build native packages and a portable source installer from one versioned tree."""
 from pathlib import Path
-import argparse,hashlib,os,shutil,subprocess,sys,tarfile,tempfile,time
+import argparse,hashlib,os,shutil,subprocess,sys,tarfile,tempfile,time,io,base64
 BASE=Path(__file__).resolve().parent
 sys.path[:0]=[str(BASE),str(BASE/'vendor')]
 from btbridge.core import VERSION
@@ -103,6 +103,24 @@ def portable():
    t.add(BASE/item,arcname=name+'/'+item,filter=lambda ti:None if '__pycache__' in ti.name or ti.name.endswith('.pyc') else ti)
  shutil.copy2(BASE/'bluetooth-sync.sh',BASE/'dist/bluetooth-sync.sh')
  shutil.copy2(BASE/'install.sh',BASE/'dist/install.sh')
+ # A genuinely standalone shell artifact: embedded CLI and vendored parser, no network fetch.
+ payload=io.BytesIO()
+ with tarfile.open(fileobj=payload,mode='w:gz') as t:
+  for item in ['bridge.py','helper.py','btbridge','vendor','LICENSE','THIRD_PARTY_NOTICES.md']:
+   t.add(BASE/item,arcname=item,filter=lambda ti:None if '__pycache__' in ti.name or ti.name.endswith('.pyc') else ti)
+ header="""#!/bin/sh
+# Self-contained CLI bundle; Python 3.10+, sudo, BlueZ and systemd are required.
+set -eu
+bridge_tmp=$(mktemp -d)
+trap 'rm -rf -- "$bridge_tmp"' EXIT HUP INT TERM
+sed '1,/^__BRIDGE_PAYLOAD__$/d' "$0" | base64 -d | tar -xz -C "$bridge_tmp"
+/usr/bin/python3 -I "$bridge_tmp/bridge.py" wizard "$@"
+exit $?
+__BRIDGE_PAYLOAD__
+"""
+ standalone=BASE/'dist/bluetooth-sync-standalone.sh'
+ standalone.write_text(header+base64.encodebytes(payload.getvalue()).decode());standalone.chmod(0o755)
+
 
 def main():
  parser=argparse.ArgumentParser();parser.add_argument('--format',choices=['all','deb','rpm','arch','portable','stage'],default='deb');args=parser.parse_args()

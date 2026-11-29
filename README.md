@@ -48,6 +48,8 @@ sh install.sh --deps
 sh bluetooth-sync.sh
 ```
 
+**真正单文件使用**：Release 还提供 `bluetooth-sync-standalone.sh`，内嵌同版本 CLI 与注册表解析器，不联网下载代码。运行 `sh bluetooth-sync-standalone.sh` 即可进入向导（仍需 Python≥3.10、BlueZ、sudo、systemd 等系统基础依赖，不需要 GTK 图形库）。
+
 单独下载的 `bluetooth-sync.sh` 会优先调用已安装的命令；未安装时需放在解压后的源码旁使用，它不会自动下载或执行远程代码。
 
 ## 日常图形界面操作

@@ -1,6 +1,7 @@
 #!/usr/bin/python3 -I
 import sys,json,os
 from pathlib import Path
+sys.dont_write_bytecode=True
 BASE=Path(__file__).resolve().parent
 sys.path[:0]=[str(BASE),str(BASE/'vendor')]
 from btbridge.core import dispatch

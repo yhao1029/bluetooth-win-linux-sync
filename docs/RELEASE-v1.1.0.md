@@ -11,7 +11,7 @@
 | Arch / Manjaro / EndeavourOS | `bluetooth-bridge-1.1.0-1-any.pkg.tar.zst` |
 | 其他兼容 systemd Linux / 不安装直接运行 | `bluetooth-bridge-1.1.0-portable.tar.gz` |
 
-通用包解压后：`sh install.sh --deps` 安装图形版、CLI 和桌面入口；`sh bluetooth-sync.sh` 直接运行交互向导。单独的 `.sh` 入口需要已安装的程序或解压后的相邻源码。SHA256SUMS 用于校验下载。
+通用包解压后：`sh install.sh --deps` 安装图形版、CLI 和桌面入口；`sh bluetooth-sync.sh` 直接运行交互向导。单独的 `.sh` 入口需要已安装的程序或解压后的相邻源码。`bluetooth-sync-standalone.sh` 为真正单文件命令行版，内嵌代码，无需先安装图形版或解压通用包。SHA256SUMS 用于校验下载。
 
 ### 功能
 

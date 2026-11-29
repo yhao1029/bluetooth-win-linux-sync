@@ -41,6 +41,8 @@ Use the exact device ID from `list`; BLE entries end in `/ble`. `--yes` bypasses
 
 Backups under `/var/lib/bluetooth-bridge/backups` are root-only and contain credentials. Restore affects the entire selected adapter, saves the current state first, and restarts Bluetooth. Never share raw hives, pairing keys or backups.
 
+For a single-file CLI, download `bluetooth-sync-standalone.sh` and run `sh bluetooth-sync-standalone.sh`. It embeds the same CLI and parser, fetches no remote code, and needs Python ≥3.10, BlueZ, sudo and systemd, but not GTK.
+
 ## Scope
 
 Real-device import/audio/input testing has been completed on ZorinOS for Classic headphones and a multi-slot BLE mouse. Package builds and installation checks do not guarantee hardware compatibility everywhere. The adapter MAC must match on Windows and Linux. Unlock BitLocker externally. Dirty registry hives are rejected. Ordinary connection failures do not necessarily rotate keys. Some BLE privacy identities and dual-protocol peripherals need additional adaptation. ChromeOS/FydeOS host Bluetooth and Android ADB are outside the supported scope.
